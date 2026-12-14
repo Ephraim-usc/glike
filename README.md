@@ -7,10 +7,10 @@ This is, to our knowledge, the first attempt to infer all types of parameters
 (split times, admixture times and proportions, migration rates) in a complex demography model under a unified framework.
 
 
-Update [v1.1 – RELEASE DATE] Bug fix: coalescence term under population growth
+Update [v1.1 – Dec 14, 2026] Bug fix: coalescence term under population growth
 ------------
 
-**Fixed in the `main` branch on [MERGE DATE] and in release v1.1 (released on [RELEASE DATE]). Release v1.0 and copies of the `main` branch obtained before [MERGE DATE] contain this bug; please update.**
+**Fixed in the `main` branch on [Dec 14, 2026] and in release v1.1 (released on [Dec 14, 2026]). Release v1.0 and copies of the `main` branch obtained before [Dec 14, 2026] contain this bug; please update.**
 
 Before the release of v1.0 a bug was unfortunately introduced that inadvertently calculated the coalescence term measuring time from 0 instead of from the start of the epoch, impacting the likelihood calculation.
 The bug tends to bias the estimates of models with population growth. The size of the effect depends on the model: it is larger the higher the growth rate, the older the start of the growing phase, and the more coalescences fall within it (e.g. more sampled haplotypes). In a modified American admixture model from the stdpopsim catalog ([`AmericanAdmixture_4B18`](https://popsim-consortium.github.io/stdpopsim-docs/stable/catalog.html#sec_catalog_homsap_models_americanadmixture_4b18), but without continuous migration rates), the mean relative error across the 15 parameters was 0.95 ± 0.35 before the bug fix, and decreased to 0.18 ± 0.07 after the bug fix (mean ± SD across 20 simulated replicates, each with 20 independent trees from 1,000 haplotypes).
@@ -217,7 +217,7 @@ The computational time and memory cost for a gLike evaluation of a tree depends 
 Changelog
 ------------
 
-### [v1.1] – RELEASE DATE – bug fix and new feature
+### [v1.1] – Dec 14, 2026 – bug fix and new feature
 
 - Fixed a bug that calculated the coalescence term measuring time from 0 instead of from the start of an epoch, impacting the likelihood calculation and biasing the estimates of models with population growth.
   In a modified American admixture model from the stdpopsim catalog ([`AmericanAdmixture_4B18`](https://popsim-consortium.github.io/stdpopsim-docs/stable/catalog.html#sec_catalog_homsap_models_americanadmixture_4b18), but without continuous migration rates), the mean relative error across the 15 parameters was 0.95 ± 0.35 before the bug fix, and decreased to 0.18 ± 0.07 after the bug fix (mean ± SD across 20 simulated replicates, each with 20 independent trees from 1,000 haplotypes).
@@ -232,6 +232,6 @@ The first formal release of the gLike program.
 About this project
 -------------
 
-This project is introduced [here](https://www.biorxiv.org/content/10.1101/2023.10.10.561787v1).
+This project is introduced [here](https://www.nature.com/articles/s41588-025-02129-x).
 
 If you are interested in knowing more, please let us know. Email the author: fcq1116@gmail.com
