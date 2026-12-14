@@ -14,7 +14,7 @@ def readme():
 
 setup(
     name="glike",
-    version="0.1",
+    version="1.1",
     author="Caoqi Fan",
     author_email="fcq1116@gmail.com",
     description="Stochastic Genealogical likelihood",

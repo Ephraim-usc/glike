@@ -139,7 +139,8 @@ class Phase:
     b = self.t_end
     for a, incr in coals:
       buffer += N*(N-1)/2 * logp_noncoal(n, gr, a - self.t, b - self.t) if (b > a and N >= 2) else 0
-      buffer += incr * logp_coal(n, gr, a) if incr >= 1 else 0
+      # buffer += incr * logp_coal(n, gr, a) if incr >= 1 else 0  # original: coalescence rate taken at absolute time a, inconsistent with the non-coalescence term above
+      buffer += incr * logp_coal(n, gr, a - self.t) if incr >= 1 else 0  # fixed: n is the rate at phase start self.t, so evaluate at time since phase start
       N += incr; b = a
     buffer += N*(N-1)/2 * logp_noncoal(n, gr, 0, b - self.t) if N >= 2 else 0
     return buffer
